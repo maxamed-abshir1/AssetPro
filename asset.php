@@ -787,7 +787,7 @@ if (isset($_POST["ADD_ASSET"])) {
                                 <div class="actions">
                                     <button type="button" class="btn-cancel" data-bs-dismiss="modal">CANCEL</button>
                                     <a href="export_excel.php" class="btn-add">
-                                        <span>download <i class="fa-solid fa-download"></i></span>
+                                        <span>Download <i class="fa-solid fa-download"></i></span>
                                     </a>
                                 </div>
                             </div>
