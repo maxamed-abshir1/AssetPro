@@ -498,21 +498,21 @@ if (isset($_POST["ADD_ASSET"])) {
         if (!empty($_SESSION["SUCCESS"])) {
             echo '<div class="suc-alert" id="alert">
                     <i class="fa-solid fa-circle-check"></i>
-                    <span>'.$_SESSION["SUCCESS"].'</span>
+                    <span>' . $_SESSION["SUCCESS"] . '</span>
                     </div>';
             unset($_SESSION["SUCCESS"]);
         }
         if (!empty($_SESSION["ERROR"])) {
             echo '<div class="dan-alert" id="alert">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>' .$_SESSION["ERROR"]. '</span>
+                    <span>' . $_SESSION["ERROR"] . '</span>
                     </div>';
             unset($_SESSION["ERROR"]);
         }
         if (!empty($_SESSION["SQL_ERROR"])) {
             echo '<div class="dan-alert" id="alert">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>' .$_SESSION["SQL_ERROR"]. '</span>
+                    <span>' . $_SESSION["SQL_ERROR"] . '</span>
                     </div>';
             unset($_SESSION["SQL_ERROR"]);
         }
