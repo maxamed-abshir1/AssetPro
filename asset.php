@@ -525,7 +525,7 @@ if (isset($_POST["ADD_ASSET"])) {
                         <span>Add Asset</span>
                     </button>
                     <!-- import excel  -->
-                    <form action="import_excel.php" method="post" enctype="multipart/form-data">
+                    <!-- <form action="import_excel.php" method="post" enctype="multipart/form-data">
                         <div class="input-group">
                             <input type="file" class="form-control" name="import_file" id="file">
                             <button class="btn-pr" type="submit" name="import">
@@ -533,7 +533,7 @@ if (isset($_POST["ADD_ASSET"])) {
                                 excel
                             </button>
                         </div>
-                    </form>
+                    </form> -->
                     <!-- This is the modal popup for adding a new asset -->
                     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog mt-2 modal-xl">

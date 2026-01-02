@@ -636,7 +636,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About System</a></li>
           <li><a href="#features">Features</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#testimonials">feed Back</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="loging.php" class="btn">Get Started</a></li>
         </ul>
@@ -785,12 +785,12 @@
                 <div class="testimonial-card">
                   <div class="client-avatar">
                     <img
-                      src="https://randomuser.me/api/portraits/women/45.jpg"
-                      alt="Amina Hassan"
+                      src="img/admin.jpeg"
+                      alt="moahmet abshir"
                     />
                   </div>
                   <div class="client-info">
-                    <h4>Amina Hassan</h4>
+                    <h4>moahamet </h4>
                     <p class="client-role">
                       Asset Officer, University Administration
                     </p>
@@ -864,11 +864,10 @@
             <h3>Contact Info</h3>
             <ul>
               <li>
-                <i class="fas fa-map-marker-alt"></i> 123 Tech Street, San
-                Francisco, CA
+                <i class="fas fa-map-marker-alt"></i> bosaaso / somalia
               </li>
-              <li><i class="fas fa-phone"></i>(+252)907092469</li>
-              <li><i class="fas fa-envelope"></i>maxamedabshir270@gmail.com</li>
+              <li><i class="fas fa-phone"></i> (+252)907092469</li>
+              <li><i class="fas fa-envelope"></i> maxamedabshir270@gmail.com</li>
             </ul>
           </div>
         </div>

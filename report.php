@@ -346,6 +346,7 @@ if (empty($_SESSION["USER_ID"])) {
                     <!-- status  -->
                     <div class="col-md-4">
                         <div class="field">
+                            <i class="fa-solid fa-spinner"></i>
                             <select id="" class="form-select" name="status">
                                 <option value="" selected disabled>Status</option>
                                 <option value="availabe">availabe</option>
@@ -361,14 +362,32 @@ if (empty($_SESSION["USER_ID"])) {
                     <div class="col-md-4">
                         <div class="field">
                             <i class="nav-icon fa-solid fa-layer-group"></i>
-                            <input type="text" name="category" placeholder="category">
+                            <select id="" class="form-select" name="category">
+                                <option value="" selected disabled>category</option>
+                                <?php
+                                $select_category = "SELECT * FROM category ORDER BY CATEGORY_ID DESC";
+                                $category_result = mysqli_query($conn, $select_category);
+                                while ($category_row = mysqli_fetch_assoc($category_result)) {
+                                    echo "<option value='" . $category_row['C_NAME'] . "'>" . $category_row["C_NAME"] . "</option>";
+                                }
+                                ?>
+                            </select>
                         </div>
                     </div>
                     <!-- location  -->
                     <div class="col-md-4">
                         <div class="field">
                             <i class="fa-solid fa-location-dot"></i>
-                            <input type="text" name="location" placeholder="location">
+                            <select class="form-select" name="location">
+                                <option value="" disabled selected>location</option>
+                                <?php
+                                $select_location = "SELECT * FROM location";
+                                $location_result = mysqli_query($conn, $select_location);
+                                while ($location_row = mysqli_fetch_assoc($location_result)) {
+                                    echo "<option value='" . $location_row['NAME'] . "'>" . $location_row["NAME"] . "</option>";
+                                }
+                                ?>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -393,8 +412,8 @@ if (empty($_SESSION["USER_ID"])) {
                 <?php
                 if (isset($_POST["filter"])) {
                     $status = $_POST["status"] ?? '';
-                    $category = $_POST["category"];
-                    $location = $_POST["location"];
+                    $category = $_POST["category"] ?? '';
+                    $location = $_POST["location"] ?? '';
                     $find = "SELECT * FROM asset 
                                 JOIN location ON asset.LOCATION = location.LOCATION_ID 
                                 JOIN category ON asset.CATEGORY = category.CATEGORY_ID";
@@ -470,7 +489,7 @@ if (empty($_SESSION["USER_ID"])) {
                             <i class="fa-solid fa-triangle-exclamation"></i>
                             <span> Asset has been deleted successfully </span>
                             </div>';
-                        }
+                    }
                 }
                 ?>
                 </tbody>
