@@ -20,16 +20,16 @@ if (mysqli_stmt_prepare($stmt, $select_user)) {
 
 // When the form for adding a category is submitted
 if (isset($_POST["ADD"])) {
-    $category_name = $_POST["category_name"];
+    $category_name =strtoupper( $_POST["category_name"]);
     // Check if the category name is empty
     if (empty($category_name)) {
-        $error = "Please fill in all required fields";
+        $error = "Missing Category Name | Please enter a value.";
     } else {
         // Insert the new category with the assigned user into the database
         $insert = "INSERT INTO category (C_NAME , ASSIGNED) values (?,?)";
         $stmt = mysqli_stmt_init($conn);
         if (mysqli_stmt_prepare($stmt, $insert)) {
-            mysqli_stmt_bind_param($stmt, "ss", $category_name, $user['S_NAME']);
+            mysqli_stmt_bind_param($stmt, "ss", $category_name, strtolower($user['S_NAME']));
             mysqli_stmt_execute($stmt);
             $success = "Category has been added successfully . ";
         }
@@ -600,14 +600,14 @@ if (isset($_POST["ADD"])) {
                     <tbody>
                         <?php
                         // Fetch all categories from the database, ordered by most recent first
-                        $select = "SELECT * from category ORDER BY CATEGORY_ID DESC";
+                        $select = "SELECT * from category ";
                         $result = mysqli_query($conn, $select);
                         // Loop through each category and display its details
                         while ($row = mysqli_fetch_assoc($result)) {
                             echo "
                 <tr>
                 <td>" . $row["CATEGORY_ID"] . "</td>
-                <td>" . $row["C_NAME"] . "</td>
+                <td>" . strtoupper($row["C_NAME"]) . "</td>
                 <td>" . $row["ASSIGNED"] . "</td>
                 <td><a href='update_category.php?id=" . $row['CATEGORY_ID'] . "' class='update' ><i class='fa-solid fa-pen-to-square'></a></td>
                 <td><button title=" . $row['CATEGORY_ID'] . " data-id=" . $row['CATEGORY_ID'] . " data-name=" . $row['C_NAME'] . " class='delete btnId' data-bs-toggle='modal' data-bs-target='#deleteModal'><i class='fa-solid fa-trash'></i></i></button></td>
@@ -652,7 +652,7 @@ if (isset($_POST["ADD"])) {
     <script>
         setTimeout(() => {
             document.getElementById("alert").classList.add("hide");
-        }, 3000);
+        }, 10000);
 
 
         // Handle the click event for delete buttons

@@ -269,9 +269,9 @@ if (empty($_SESSION["USER_ID"])) {  // cheking in user ka u loging so sameyey in
                             echo "
                         <tr>
                             <td>" . $row["S_ID"] . "</td>
-                            <td>" . $row["S_NAME"] . "</td>
+                            <td>" . strtolower($row["S_NAME"]) . "</td>
                             <td>" . $row["S_EMAIL"] . "</td>
-                            <td>" . $row["NAME"] . "</td>
+                            <td>" . strtoupper($row["NAME"]) . "</td>
                             <td><img src='../uploud_images/" . $row['S_IMAGE'] . "' style='width:40px; height:40px; border-radius:50%'></td>
                             <td>
                                 <a href='../update_user.php?id=" . $row['S_ID'] . "' class='update mt-3'><i class='fa-solid fa-pen-to-square'></i></a>

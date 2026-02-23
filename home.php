@@ -44,7 +44,6 @@ $row4 = mysqli_fetch_assoc($location_result) ;
 <style>
       *{
             box-sizing: border-box;
-            font-family: "Nunito";
             margin: 0;
         }
        
@@ -70,7 +69,7 @@ $row4 = mysqli_fetch_assoc($location_result) ;
         <div class="container-fluid">
           <!--begin::Row-->
           <div class="row">
-            <div class="col-sm-6"><h3 class="mb-0">Overview</h3></div>
+            <div class="col-sm-6"><h3 class="mb-0"></h3></div>
             <div class="col-sm-6">
               <ol class="breadcrumb float-sm-end">
                 <li class="breadcrumb-item"><a href="#">Home</a></li>

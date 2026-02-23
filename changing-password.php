@@ -269,7 +269,7 @@ if (isset($_POST["change"])) {
             <div class="row">
                 <!-- cancel botton  -->
                 <div class="col-md-6">
-                    <a href="profile_view.php" class="cancel">cancel</a>
+                    <a href="profile_view.php" class="cancel">Cancel</a>
                 </div>
                 <!-- change button  -->
                 <div class="col-md-6">

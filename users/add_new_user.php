@@ -16,13 +16,32 @@ if (isset($_POST["submit"])) {
     $role = $_POST["role"] ?? '';
     $file_name = $_FILES["file"]["name"];
     // cheking if user miss the field 
-    if (empty($user_name) || empty($email) || empty($password_1) || empty($password_2) || empty($file_name) || empty($role)) {
+    if (empty($user_name) && empty($email) && empty($password_1) && empty($password_2) && empty($file_name) && empty($role)) {
         $error = "Please fill in all required fields";
-    } else {
+    }
+    elseif (empty($user_name)){
+        $error = "Missing User Name | Please enter a value.";
+    }
+    elseif (empty($email)){
+         $error = "Missing User Email | Please enter a value.";
+    }
+    elseif (empty($password_1)){
+         $error = "Missing User New Password | Please enter a value.";
+    }
+    elseif (empty($password_2)){
+         $error = "Missing Confirm Password | Please enter a value.";
+    }
+    elseif (empty($file_name)){
+         $error = "Missing User Image | Please enter a Photo.";
+    }
+    elseif (empty($role)){
+         $error = "Missing User Role | Please enter a value.";
+    }
+    else {
         $select_email = "SELECT * FROM users WHERE S_EMAIL = '$email'"; // cheking  gmail si aan userka u qadan gmail user kale horey ulaha
         $email_result = mysqli_query($conn, $select_email);
         if (mysqli_num_rows($email_result) > 0) {
-            $error = "this gmail has already taken pls try another gmail";
+            $error = "This gmail has already taken pls try another gmail";
         } else {
 
             // stroting variable with file from form 
@@ -55,18 +74,18 @@ if (isset($_POST["submit"])) {
                                 exit();
                             }
                             $result = mysqli_query($conn, $insert);
-                            $success = "now you added new user";
+                            $success = "Now you added new user";
                         } else {
                             $error = "The two passwords do not match! Please check again.";
                         }
                     } else {
-                        $error = "youre image it too big";
+                        $error = "your image is too big";
                     }
                 } else {
-                    $error = "there has some errors in your file";
+                    $error = "There's some errors in your file";
                 }
             } else {
-                $error = "this image is not allowd";
+                $error = "This image is not allowed | pls try another one";
             }
         }
     }
@@ -327,7 +346,7 @@ if (isset($_POST["submit"])) {
     <script>
         setTimeout(() => {
             document.getElementById("alert").classList.add("hide");
-        }, 3000);
+        }, 10000);
     </script>
 </body>
 

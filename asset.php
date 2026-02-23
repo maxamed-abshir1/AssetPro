@@ -24,9 +24,28 @@ if (isset($_POST["ADD_ASSET"])) {
     $purchased_date = $_POST["purchased_date"];
     $file_name = $_FILES["file"]["name"];
     // Validate that no required field is left empty
-    if (empty($asset_name) || empty($category) || empty($location) || empty($status) || empty($purchased_date)  || empty($file_name)) {
+    if (empty($asset_name) && empty($category) && empty($location) && empty($status) && empty($purchased_date)  && empty($file_name)) {
         $error = "Please fill in all required fields";
-    } else {
+    } 
+    elseif(empty($asset_name)) {
+        $error = "Missing Asset Name | Please enter a value.";
+    } 
+    elseif(empty($category)){
+        $error = "Missing Asset Category | Please enter a value.";
+    }
+    elseif(empty($location)){
+        $error = "Missing Asset Location | Please enter a value.";
+    }
+    elseif(empty($status)){
+        $error = "Missing Asset Status | Please enter a value.";
+    }
+    elseif(empty($purchased_date)){
+        $error = "Missing Asset Purchased-Date | Please enter a value.";
+    }
+    elseif(empty($file_name)){
+        $error = "Missing Asset Photo | Please enter a Image.";
+    }
+    else {
         // Prepare the uploaded file
         $file_tmp_name = $_FILES["file"]["tmp_name"];
         $file_error = $_FILES["file"]["error"];
@@ -49,7 +68,7 @@ if (isset($_POST["ADD_ASSET"])) {
                     if (mysqli_stmt_prepare($stmt, $insert)) {
                         mysqli_stmt_bind_param($stmt, "sssssss", $asset_name, $category, $location, $status, $purchased_date, $row['S_NAME'], $file_new_name);
                         mysqli_stmt_execute($stmt);
-                        $success = " Asset has been added successfully. ";
+                        $success = " Asset has been added successfully.";
                     }
                 } else {
                     $error = "this image it's to pig ";
@@ -498,21 +517,28 @@ if (isset($_POST["ADD_ASSET"])) {
         if (!empty($_SESSION["SUCCESS"])) {
             echo '<div class="suc-alert" id="alert">
                     <i class="fa-solid fa-circle-check"></i>
-                    <span>'.$_SESSION["SUCCESS"].'</span>
+                    <span>' . $_SESSION["SUCCESS"] . '</span>
                     </div>';
             unset($_SESSION["SUCCESS"]);
         }
         if (!empty($_SESSION["ERROR"])) {
             echo '<div class="dan-alert" id="alert">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>' .$_SESSION["ERROR"]. '</span>
+                    <span>' . $_SESSION["ERROR"] . '</span>
                     </div>';
             unset($_SESSION["ERROR"]);
         }
         if (!empty($_SESSION["SQL_ERROR"])) {
             echo '<div class="dan-alert" id="alert">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>' .$_SESSION["SQL_ERROR"]. '</span>
+                    <span>' . $_SESSION["SQL_ERROR"] . '</span>
+                    </div>';
+            unset($_SESSION["SQL_ERROR"]);
+        }
+        if (!empty($_SESSION["import"])) {
+            echo '<div class="suc-alert" id="alert">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>' . $_SESSION["import"] . '</span>
                     </div>';
             unset($_SESSION["SQL_ERROR"]);
         }
@@ -530,7 +556,7 @@ if (isset($_POST["ADD_ASSET"])) {
                             <input type="file" class="form-control" name="import_file" id="file">
                             <button class="btn-pr" type="submit" name="import">
                                 <label for="file"><i class="fa-solid fa-upload"></i></label for="">
-                                excel
+                                Excel
                             </button>
                         </div>
                     </form>
@@ -805,7 +831,7 @@ if (isset($_POST["ADD_ASSET"])) {
         <script>
             setTimeout(() => {
                 document.getElementById("alert").classList.add("hide");
-            }, 3000);
+            }, 10000);
 
             $("#btn-close").click(function() {
                 $(".error").fadeOut()
