@@ -202,6 +202,27 @@ if (isset($_POST["update"])) {
             background: hsl(100, 80%, 80%);
         }
 
+        .btn-cancel {
+            width: 100%;
+            padding: 12px;
+            border: solid 1px hsl(0, 80%, 40%);
+            border-radius: 8px;
+            background: hsl(0, 80%, 90%);
+            color: hsl(0, 80%, 40%);
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-cancel:hover {
+            background: hsl(0, 80%, 80%);
+            color: hsl(0, 80%, 40%);
+        }
+
         /* alerts  */
         .dan-alert {
             z-index: 99;
@@ -370,8 +391,11 @@ if (isset($_POST["update"])) {
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-12">
+                <div class="row ">
+                    <div class="col-md-6">
+                        <a href="asset.php" class="btn-cancel">Cancel</a>
+                    </div>
+                    <div class="col-md-6">
                         <button type="submit" class="btn-update" name="update">UPDATE</button>
                     </div>
                 </div>

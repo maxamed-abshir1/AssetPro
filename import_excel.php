@@ -54,10 +54,10 @@ if (isset($_POST["import"])) {
                 header("Location: asset.php");
                 exit();
                 }
-            } catch (Exception $e) {
+            }  catch (Exception $e) {
                 $_SESSION["SQL_ERROR"] = "Fadlan hubi faylka: Waxaa jira khalad xogta la gelinayo";
                 header("location:asset.php");
-                exit();
+                // exit();
             }
         } else {
             $_SESSION["ERROR"] = "Invalid file type";

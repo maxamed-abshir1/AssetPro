@@ -19,7 +19,7 @@ if (mysqli_stmt_prepare($stm, $delete)) {
 }
 // When the update form is submitted
 if (isset($_POST["update"])) {
-    $c_name = $_POST["c_name"];
+    $c_name = strtoupper($_POST["c_name"]);
     if (empty($c_name)) {
         $error = "Please fill in all required fields";
     } else {

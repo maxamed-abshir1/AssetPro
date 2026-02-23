@@ -355,7 +355,7 @@ if (isset($_POST["submit"])) {
     <script>
         setTimeout(() => {
                 document.getElementById("alert").classList.add("hide");
-            }, 3000);
+            }, 10000);
     </script>
 </body>
 

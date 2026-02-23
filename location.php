@@ -7,7 +7,7 @@ if (empty($_SESSION["USER_ID"])) {
 
 include("connection.php");
 if (isset($_POST["ADD"])) {
-    $l_name = $_POST["l_name"];
+    $l_name = strtoupper($_POST["l_name"]);
     if (empty($l_name)) {
         $error = "Please fill in all required fields";
     } else {
@@ -448,7 +448,6 @@ if (isset($_POST["ADD"])) {
                 }
 
                 if (!empty($_SESSION["update_location"])) {
-
                     echo '<div class="suc-alert" id="alert">
                     <i class="fa-solid fa-circle-check"></i>
                     <span> location details have been updated successfully.</span>
@@ -458,9 +457,8 @@ if (isset($_POST["ADD"])) {
                 if (!empty($_SESSION["SQL_ERROR"])) {
                     echo '<div class="dan-alert" id="alert">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>you cant delete this location coz its has assets .</span>
+                    <span>You cant delete this location coz it already has assets.</span>
                     </div>';
-
                     unset($_SESSION["SQL_ERROR"]);
                 }
                 ?>
@@ -574,7 +572,7 @@ if (isset($_POST["ADD"])) {
                             echo "
                             <tr>
                                 <td>" . $row["LOCATION_ID"] . "</td>
-                                <td>" . $row["NAME"] . "</td>
+                                <td>" . strtoupper($row["NAME"]) . "</td>
                                 <td>
                                     <a href='update_location.php?id=" . $row['LOCATION_ID'] . "' class='update'><i class='fa-solid fa-pen-to-square'></i></a>
                                 </td>
@@ -618,7 +616,7 @@ if (isset($_POST["ADD"])) {
     <script>
         setTimeout(() => {
             document.getElementById("alert").classList.add("hide");
-        }, 3000);
+        }, 10000);
 
         let btnId = document.querySelectorAll(".btnId");
         btnId.forEach(btn => {
